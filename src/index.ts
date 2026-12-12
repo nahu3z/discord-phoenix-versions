@@ -209,7 +209,6 @@ function renderPage(state: TrackerState): string {
                 <td class="version">${escapeHtml(v.version)}${badge}</td>
                 <td><time class="ts" datetime="${v.releasedAt}">${formatDate(v.releasedAt)}</time></td>
                 <td>${formatSize(v.size)}</td>
-                <td class="dim"><time class="ts" datetime="${v.firstSeenAt}">${formatDate(v.firstSeenAt)}</time></td>
             </tr>`;
         })
         .join("\n");
@@ -219,7 +218,7 @@ function renderPage(state: TrackerState): string {
     const empty = versions.length === 0
         ? `<p class="empty">No builds recorded yet. The tracker runs every 30 minutes; check back soon.</p>`
         : `<table>
-                <thead><tr><th>Version</th><th>Released</th><th>Size</th><th>First seen</th></tr></thead>
+                <thead><tr><th>Version</th><th>Released</th><th>Size</th></tr></thead>
                 <tbody>${rows}</tbody>
             </table>`;
 
@@ -266,7 +265,6 @@ function renderPage(state: TrackerState): string {
         th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
         tbody tr:last-child td { border-bottom: 0; }
         .version { font-family: ui-monospace, "JetBrains Mono", monospace; font-weight: 650; }
-        .dim { color: var(--muted); }
         .badge {
             font-family: Roboto, system-ui, sans-serif; font-size: 0.68rem; font-weight: 700;
             text-transform: uppercase; letter-spacing: 0.05em;
@@ -281,7 +279,7 @@ function renderPage(state: TrackerState): string {
 <body>
     <main>
         <h1>Discord Phoenix Version History</h1>
-        <p class="intro">Every Phoenix build published to Discord's development channel (Windows x64), newest first. Release times are the upload timestamps reported by Discord's servers, converted to your device's timezone.</p>
+        <p class="intro">Every Phoenix build published to Discord's development channel (Windows x64), newest first.</p>
         <div class="toolbar">
             <input type="search" id="filter" placeholder="Filter by version, e.g. 101497" aria-label="Filter by version" />
             <span class="updated">Last checked: ${updated}</span>

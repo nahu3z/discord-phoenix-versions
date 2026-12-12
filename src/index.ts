@@ -205,13 +205,15 @@ function renderPage(state: TrackerState): string {
             const badge = i === 0 ? ' <span class="badge">latest</span>' : "";
             return `<tr>
                 <td class="version">${escapeHtml(v.version)}${badge}</td>
-                <td>${formatDate(v.releasedAt)}</td>
+                <td><time class="ts" datetime="${v.releasedAt}">${formatDate(v.releasedAt)}</time></td>
                 <td>${formatSize(v.size)}</td>
-                <td class="dim">${formatDate(v.firstSeenAt)}</td>
+                <td class="dim"><time class="ts" datetime="${v.firstSeenAt}">${formatDate(v.firstSeenAt)}</time></td>
             </tr>`;
         })
         .join("\n");
-    const updated = state.lastCheckAt ? formatDate(state.lastCheckAt) : "never";
+    const updated = state.lastCheckAt
+        ? `<time class="ts" datetime="${state.lastCheckAt}">${formatDate(state.lastCheckAt)}</time>`
+        : "never";
     const empty = versions.length === 0
         ? `<p class="empty">No builds recorded yet. The tracker runs every 30 minutes; check back soon.</p>`
         : `<table>
@@ -277,10 +279,10 @@ function renderPage(state: TrackerState): string {
 <body>
     <main>
         <h1>Discord Phoenix Version History</h1>
-        <p class="intro">Every Phoenix build published to Discord's development channel (Windows x64), newest first. Release times are the upload timestamps reported by Discord's servers.</p>
+        <p class="intro">Every Phoenix build published to Discord's development channel (Windows x64), newest first. Release times are the upload timestamps reported by Discord's servers, converted to your device's timezone.</p>
         <div class="toolbar">
             <input type="search" id="filter" placeholder="Filter by version, e.g. 101497" aria-label="Filter by version" />
-            <span class="updated">Last checked: ${updated}</span>
+            <span class="updated">Last checked: ${updated} <span id="tz-note"></span></span>
         </div>
         <div class="card">
             ${empty}
@@ -291,6 +293,15 @@ function renderPage(state: TrackerState): string {
         </footer>
     </main>
     <script>
+        // Re-render server timestamps (UTC) in the visitor's local timezone.
+        const fmt = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
+        for (const el of document.querySelectorAll("time.ts")) {
+            const date = new Date(el.dateTime);
+            if (!Number.isNaN(date.getTime())) el.textContent = fmt.format(date);
+        }
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz) document.getElementById("tz-note").textContent = "(" + tz + ")";
+
         const input = document.getElementById("filter");
         const rows = [...document.querySelectorAll("tbody tr")];
         input.addEventListener("input", () => {

@@ -1,0 +1,19 @@
+{
+    "name": "discord-phoenix-versions",
+    "version": "1.0.0",
+    "private": true,
+    "description": "A Cloudflare Worker that tracks Discord Phoenix releases and publishes a version history page.",
+    "type": "module",
+    "scripts": {
+        "dev": "wrangler dev",
+        "build": "tsc --noEmit",
+        "typecheck": "tsc --noEmit",
+        "deploy": "wrangler deploy",
+        "backfill": "node scripts/backfill.mjs"
+    },
+    "devDependencies": {
+        "@cloudflare/workers-types": "^4.20251101.0",
+        "typescript": "^5.9.3",
+        "wrangler": "^4.169.0"
+    }
+}

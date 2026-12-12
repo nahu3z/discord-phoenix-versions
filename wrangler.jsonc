@@ -1,0 +1,15 @@
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "discord-phoenix-versions",
+    "main": "src/index.ts",
+    "compatibility_date": "2026-11-23",
+    "triggers": {
+        "crons": ["*/30 * * * *"]
+    },
+    "kv_namespaces": [
+        {
+            "binding": "VERSIONS",
+            "id": "edfa95151c5542b8bd5ccd105a3f4b8b"
+        }
+    ]
+}

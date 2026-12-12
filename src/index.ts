@@ -284,7 +284,7 @@ function renderPage(state: TrackerState): string {
         <p class="intro">Every Phoenix build published to Discord's development channel (Windows x64), newest first. Release times are the upload timestamps reported by Discord's servers, converted to your device's timezone.</p>
         <div class="toolbar">
             <input type="search" id="filter" placeholder="Filter by version, e.g. 101497" aria-label="Filter by version" />
-            <span class="updated">Last checked: ${updated} <span id="tz-note"></span></span>
+            <span class="updated">Last checked: ${updated}</span>
         </div>
         <div class="card">
             ${empty}
@@ -301,9 +301,6 @@ function renderPage(state: TrackerState): string {
             const date = new Date(el.dateTime);
             if (!Number.isNaN(date.getTime())) el.textContent = fmt.format(date);
         }
-        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        if (tz) document.getElementById("tz-note").textContent = "(" + tz + ")";
-
         const input = document.getElementById("filter");
         const rows = [...document.querySelectorAll("tbody tr")];
         input.addEventListener("input", () => {

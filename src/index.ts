@@ -171,7 +171,9 @@ export async function collect(env: Env): Promise<TrackerState> {
         }
     }
 
-    if (changed) await saveState(env, state);
+    // Persist on every run so lastCheckAt always reflects the latest
+    // successful check, even when no new build appeared.
+    await saveState(env, state);
     return state;
 }
 
